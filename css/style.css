@@ -434,17 +434,8 @@ body.menu-open .menu-toggle span::after  { top: 0; transform: rotate(-45deg); }
 :root[lang="he"] .hero-title .accent { font-style: normal; }
 /* podcast-cover treatment: heavy sans, accent word drawn as a glowing cyan outline */
 :root[lang] .hero-title { font-family: "Assistant", var(--font-body); font-weight: 800; letter-spacing: 0; }
-/* the font's glyphs are built from overlapping contours; an opaque fill painted over the stroke
-   hides the inner overlap lines, so the stroke is doubled to keep the visible outline width */
-:root[lang] .hero-title .accent {
-  color: var(--bg);
-  font-style: normal;
-  letter-spacing: 0.02em; /* keeps each letter's fill off its neighbour's stroke */
-  paint-order: stroke fill;
-  -webkit-text-stroke: clamp(3px, 0.44vw, 6px) var(--accent);
-  text-shadow: 0 0 14px rgba(79, 208, 227, 0.3);
-}
-html.a11y-contrast .hero-title .accent { color: var(--accent); -webkit-text-stroke: 0; text-shadow: none; }
+/* same wordmark as the header .brand: white first name, solid cyan surname, weight 800 */
+:root[lang] .hero-title .accent { font-style: normal; }
 
 /* Masked line-reveal */
 .mask { display: block; overflow: hidden; padding-block: 0.04em; }
@@ -492,6 +483,7 @@ html.a11y-contrast .hero-title .accent { color: var(--accent); -webkit-text-stro
   margin-bottom: 1rem;
 }
 .hero-desc { color: var(--text-dim); font-size: 1rem; line-height: 1.65; }
+.hero-desc + .hero-desc { margin-top: 0.9rem; }
 @media (prefers-reduced-motion: reduce) {
   .mask > span { animation: none; transform: none; }
 }
@@ -1303,13 +1295,17 @@ html.lenis, html.lenis body { height: auto; }
   pointer-events: none;
   overflow: hidden;
   opacity: calc(0.4 * var(--space-strength, 1));
-  /* soft fade on all four screen edges so the rings never end on a hard line */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-                      linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
-                      linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
-          mask-composite: intersect;
+}
+/* soft fade on all four screen edges so the rings never end on a hard line. An overlay in the
+   page colour, not a mask: Safari stops redrawing animated layers inside a masked parent. It is
+   painted inside the layer's group opacity, so it fully hides the rings and blends into --bg. */
+.page-space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--bg), transparent 14%, transparent 86%, var(--bg)),
+    linear-gradient(to bottom, var(--bg), transparent 12%, transparent 88%, var(--bg));
 }
 .page-space .pod-particles {
   -webkit-mask-image: radial-gradient(80% 70% at 100% 0%, #000, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.08) 85%);
@@ -1329,18 +1325,11 @@ html.lenis, html.lenis body { height: auto; }
 /* rings start wide apart at the top of the page and draw closer together while scrolling:
    the gradient is drawn at the final spacing and scaled up from 2.6x down to 1x */
 .page-space .pod-vortex span { --ring-gap: 5%; scale: calc(2.6 - var(--scroll, 0) * 1.6); }
-/* the dot pattern lives on the unscaled parent, so the dots keep their size while the rings scale */
-.page-space .pod-vortex {
-  -webkit-mask-image: radial-gradient(circle, #000 0 1.3px, transparent 1.9px);
-          mask-image: radial-gradient(circle, #000 0 1.3px, transparent 1.9px);
-  -webkit-mask-size: 5px 5px;
-          mask-size: 5px 5px;
-}
+/* the dots scale with the rings (masks stay on the animated element itself, which Safari keeps
+   animating), so they start finer than the banner's to stay fine at the wide top-of-page scale */
 .page-space .pod-vortex span {
-  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 30%, transparent 62%);
-          mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 30%, transparent 62%);
-  -webkit-mask-size: 100% 100%;
-          mask-size: 100% 100%;
+  -webkit-mask-size: 3.6px 3.6px, 100% 100%;
+          mask-size: 3.6px 3.6px, 100% 100%;
 }
 
 @media (max-width: 640px) {
@@ -1674,7 +1663,7 @@ html.a11y-big-cursor, html.a11y-big-cursor * {
 :root[lang] .contact-email { font-weight: 600; letter-spacing: 0; }
 :root[lang] .about-lead .big { font-weight: 500; letter-spacing: 0; line-height: 1.4; }
 :root[lang] .stat .n { font-weight: 800; letter-spacing: 0; }
-:root[lang] .brand { font-weight: 700; letter-spacing: 0; }
+:root[lang] .brand { font-weight: 800; letter-spacing: 0; }
 @media (max-width: 860px) { :root[lang] .nav-links a { font-weight: 700; } }
 
 /* ==========================================================================

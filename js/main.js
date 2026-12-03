@@ -384,11 +384,26 @@
         firstInvalid.focus();
         return;
       }
-      if (status) status.textContent = form.getAttribute("data-thanks") || "Thank you — I'll be in touch.";
-      form.reset();
-      fields.forEach(clearError);
       const btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
+      if (status) status.textContent = isHe ? "שולח…" : "Sending…";
+
+      const data = new FormData(form);
+      data.append("_subject", isHe ? "פנייה חדשה מהאתר" : "New message from the website");
+      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then((res) => {
+          if (!res.ok) throw new Error("Send failed: " + res.status);
+          if (status) status.textContent = form.getAttribute("data-thanks") || "Thank you — I'll be in touch.";
+          form.reset();
+          fields.forEach(clearError);
+        })
+        .catch(() => {
+          if (status)
+            status.textContent = isHe
+              ? "השליחה נכשלה. נא לנסות שוב, או ליצור קשר בטלפון או באימייל."
+              : "Sending failed. Please try again, or get in touch by phone or email.";
+          if (btn) btn.disabled = false;
+        });
     });
   }
 })();

@@ -25,14 +25,22 @@ Everything not listed here is the client's text verbatim.
 | Footer | © … כל הזכויות שמורות · הצהרת נגישות |
 
 ## Placeholders — need real details from the client
-- Email: `hello@avivagiv.co.il`
-- WhatsApp: `972500000000`
 - LinkedIn: `#`
 - Apple Podcasts link (cover shows an Apple icon; only Spotify is linked)
 
 ## Supplied outside the copy
+- Email: `avivagiv@gmail.com` · Phone/WhatsApp: `052-621-1913` (`+972526211913`)
 - Podcast subtitle: אביב עגיב משוחח עם האנשים המשפיעים בישראל. (requested directly)
 - Client logos in `assets/clients/` (from the client's WhatsApp files)
+
+## Client logos — permission to confirm
+The clients section shows the logos recoloured to one-colour white (`assets/clients/mono/`, made by us
+from the colour files). One-colour logo walls are common practice, but the client should confirm:
+- [ ] He has permission (or no objection) from each client to be shown on the site — some service
+      contracts forbid publicising the relationship, and PR work is often confidential
+- [ ] Natan Levy (נתן לוי, listed by name) agrees to appear
+- [ ] Where available, get the brand's official white/one-colour logo (e.g. Office Depot) to replace our version
+- [ ] If any client requires its full-colour logo, the originals are still in `assets/clients/`
 
 ## English page
 `en.html` mirrors `index.html` section for section (translated 2026-10-25). Any Hebrew copy change

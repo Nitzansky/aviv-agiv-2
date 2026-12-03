@@ -33,20 +33,18 @@ Search & replace across `index.html`, `en.html`, `sitemap.xml`, `robots.txt`:
 
 1. **Domain** — `https://avivagiv.co.il` → your real domain (used in canonical,
    hreflang, Open Graph, sitemap, structured data).
-2. **Email** — `hello@avivagiv.co.il` → real contact email.
-3. **WhatsApp number** — the floating mobile launcher links to `https://wa.me/972500000000`.
-   Replace `972500000000` (in both `index.html` and `en.html`) with the real
-   number in international format, no `+` or spaces (e.g. `972541234567`).
+2. ~~**Email / WhatsApp**~~ — done: `avivagiv@gmail.com`, `wa.me/972526211913`.
 4. **LinkedIn** — the `#` LinkedIn links in the footer → real profile URL.
 5. **Accessibility coordinator** — in `accessibility.html` and
    `accessibility-en.html`, fill in `[Accessibility coordinator name]` /
-   `[שם רכז/ת הנגישות]` and the `[Phone number]` / `tel:+972...` placeholders
+   `[שם רכז/ת הנגישות]` (phone is filled in)
    (legally required for the Israeli accessibility statement).
 4. **Podcast** — the Spotify link points to a public "אביב מתעורר" show; confirm
    it's the correct one and update if needed.
-5. **Contact form** — currently front-end only (shows a thank-you, sends nothing).
-   Wire it to a backend or a service like Formspree / Getform, or replace with a
-   `mailto:`. See `js/main.js`.
+5. **Contact form** — sends through Formspree (`https://formspree.io/f/xwlbeoae`,
+   set as the form's `action` in `index.html` and `en.html`), which forwards to
+   the inbox configured in the Formspree account. Send one test message after
+   going live to confirm delivery. See `js/main.js`.
 
 ## Notes
 
