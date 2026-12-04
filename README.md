@@ -42,9 +42,7 @@ python3 -m http.server 8000
 
 1. **Domain** — `avivagivpr.co.il` is set in every page, `sitemap.xml`, `robots.txt` and
    the `CNAME` file (GitHub Pages custom domain). DNS at the registrar must point to GitHub Pages.
-2. **LinkedIn** — the footer LinkedIn link is still `#` in both pages.
-3. **Accessibility coordinator** — fill in `[שם רכז/ת הנגישות]` /
-   `[Accessibility coordinator name]` in the two statements (legally required).
+2. ~~**LinkedIn**~~ — removed from the footer (no profile). ~~**Accessibility coordinator**~~ — set to Aviv Agiv.
 4. **Podcast** — the Spotify link opens a show titled "קייס סטאדי…", while the
    site calls the podcast "אביב מתעורר". Confirm the right show with the client.
 5. **Contact form** — sends through Formspree (`https://formspree.io/f/xwlbeoae`,
