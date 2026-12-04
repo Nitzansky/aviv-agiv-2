@@ -6,8 +6,8 @@ Everything not listed here is the client's text verbatim.
 ## Written by us — needs client approval
 | Where | Text |
 |---|---|
-| About heading | יחסי ציבור יוזמים. (shortened from "אני מאמין ביחסי ציבור יוזמים") |
-| About column titles | הדרך שלי · מה אני מעניק · מעטפת אישית · אביב מתעורר |
+| About heading | הדרך שלי. (the About body is the bio Aviv sent on 2026-11-04, verbatim) |
+| Hero intro line | יותר מעשור בעולם התקשורת, במגזר הציבורי והפרטי — ליווי מותגים מובילים, ניהול משברים והובלת מהלכים תקשורתיים ואסטרטגיים שמביאים תוצאות. (summary of the bio; also the meta description) |
 | Clients heading | חלק מהלקוחות שליוויתי. |
 | Hero eyebrow | ייעוץ תקשורתי · יחסי ציבור |
 | Footer tagline, `<title>`, meta description | ייעוץ תקשורתי ויחסי ציבור |
