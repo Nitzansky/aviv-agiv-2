@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://avivagiv.co.il/sitemap.xml
+Sitemap: https://avivagivpr.co.il/sitemap.xml
