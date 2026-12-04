@@ -126,34 +126,6 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  /* ---- Count-up stats ---- */
-  const counters = document.querySelectorAll(".stat .n[data-count]");
-  const runCount = (el) => {
-    const target = parseInt(el.getAttribute("data-count"), 10) || 0;
-    const suffix = el.getAttribute("data-suffix") || "";
-    if (reduceMotion) { el.textContent = target + suffix; return; }
-    const dur = 1500;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  if ("IntersectionObserver" in window && counters.length) {
-    const cio = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
-      }),
-      { threshold: 0.6 }
-    );
-    counters.forEach((el) => cio.observe(el));
-  } else {
-    counters.forEach(runCount);
-  }
-
   /* ---- Podcast waveform bars ---- */
   const wave = document.querySelector(".waveform");
   if (wave) {

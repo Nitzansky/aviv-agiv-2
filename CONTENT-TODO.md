@@ -10,15 +10,13 @@ Everything not listed here is the client's text verbatim.
 | Hero intro line | יותר מעשור בעולם התקשורת, במגזר הציבורי והפרטי — ליווי מותגים מובילים, ניהול משברים והובלת מהלכים תקשורתיים ואסטרטגיים שמביאים תוצאות. (summary of the bio; also the meta description) |
 | Hero eyebrow | ייעוץ תקשורתי · יחסי ציבור |
 | Footer tagline, `<title>`, meta description | ייעוץ תקשורתי ויחסי ציבור |
+| Form note | לפניות דחופות — זמין גם בטלפון. (generalised from "…בנושא משבר…") |
 | Contact heading | מעורבות ישירה, מחויבות מלאה לתוצאות. (two phrases from the copy, joined) |
-| Quote | לא רק לזהות סיפורים קיימים, אלא לייצר עניין תקשורתי יש מאין. (verbatim excerpt, our choice to feature it) |
 
 ## Left over from the previous site
 | Where | Text |
 |---|---|
-| Stats | 5 זירות פעילות · 30+ פרקי פודקאסט — **not confirmed, remove or verify** (10+ שנות ניסיון matches the copy). Section hidden for now (`hidden` attribute), as is the quote section |
 | Contact form | שם מלא · אימייל · במה אפשר לעזור? · כל השדות הם חובה. · לשליחה · תודה — אחזור אליכם בהקדם. |
-| Form note | לפניות דחופות בנושא משבר — זמין גם בטלפון. — suggest generalising to "לפניות דחופות — זמין גם בטלפון." |
 | Buttons | בואו נדבר |
 | Section labels | אודות · שירותים · לקוחות · הפודקאסט · יצירת קשר |
 | Footer | © … כל הזכויות שמורות · הצהרת נגישות |
@@ -26,6 +24,8 @@ Everything not listed here is the client's text verbatim.
 ## Placeholders — need real details from the client
 - LinkedIn: `#`
 - Apple Podcasts link (cover shows an Apple icon; only Spotify is linked)
+- Spotify link opens a show titled "קייס סטאדי…", not "אביב מתעורר" — confirm which show to link
+- Accessibility coordinator name (both accessibility statements)
 
 ## Supplied outside the copy
 - Email: `avivagiv@gmail.com` · Phone/WhatsApp: `052-621-1913` (`+972526211913`)

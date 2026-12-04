@@ -12,48 +12,52 @@ index.html            Hebrew homepage (RTL) — primary / default
 en.html               English homepage (LTR)
 accessibility.html    Accessibility statement (Hebrew)
 accessibility-en.html Accessibility statement (English)
-css/style.css   Full design system (shared)
-js/main.js      Scroll reveals, sticky nav, mobile menu, accessibility widget (shared)
-assets/         favicon + social-share (OG) image
-robots.txt      Crawler directives
-sitemap.xml     Sitemap with hreflang alternates
+css/style.css         All styles (shared)
+js/main.js            Reveals, nav, mobile menu, contact form, accessibility widget (shared)
+assets/hero/          Hero portrait (cut-out, transparent WebP)
+assets/gallery/       Podcast section photo
+assets/clients/       Client logos (colour originals; mono/ = the white versions shown)
+assets/og-image.jpg   Link-preview image for WhatsApp / social (1200×630)
+assets/favicon.svg    Favicon
+robots.txt            Crawler directives
+sitemap.xml           Sitemap with hreflang alternates
+CONTENT-TODO.md       Copy that still needs the client's approval
 ```
+
+Page order: Hero → About → Services → Clients → Podcast → Contact.
+
+## Hosting
+
+Served by GitHub Pages from `main` (https://nitzansky.github.io/aviv-agiv-2/).
+Every push to `main` goes live within a minute or two.
 
 ## Preview locally
 
 ```bash
-cd aviv-agiv
-python3 -m http.server 8080
-# open http://localhost:8080
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-## Before going live — replace the placeholders
+## Still open before launch
 
-Search & replace across `index.html`, `en.html`, `sitemap.xml`, `robots.txt`:
-
-1. **Domain** — `https://avivagiv.co.il` → your real domain (used in canonical,
-   hreflang, Open Graph, sitemap, structured data).
-2. ~~**Email / WhatsApp**~~ — done: `avivagiv@gmail.com`, `wa.me/972526211913`.
-4. **LinkedIn** — the `#` LinkedIn links in the footer → real profile URL.
-5. **Accessibility coordinator** — in `accessibility.html` and
-   `accessibility-en.html`, fill in `[Accessibility coordinator name]` /
-   `[שם רכז/ת הנגישות]` (phone is filled in)
-   (legally required for the Israeli accessibility statement).
-4. **Podcast** — the Spotify link points to a public "אביב מתעורר" show; confirm
-   it's the correct one and update if needed.
+1. **Domain** — `https://avivagiv.co.il` (not registered yet) is used in the
+   canonical, hreflang, Open Graph and structured-data tags of every page, and in
+   `sitemap.xml` and `robots.txt`. Once the real domain is bought, replace it
+   everywhere and set it as the custom domain in the repo's Pages settings.
+   Link previews (`og-image.jpg`) only work once the domain is live.
+2. **LinkedIn** — the footer LinkedIn link is still `#` in both pages.
+3. **Accessibility coordinator** — fill in `[שם רכז/ת הנגישות]` /
+   `[Accessibility coordinator name]` in the two statements (legally required).
+4. **Podcast** — the Spotify link opens a show titled "קייס סטאדי…", while the
+   site calls the podcast "אביב מתעורר". Confirm the right show with the client.
 5. **Contact form** — sends through Formspree (`https://formspree.io/f/xwlbeoae`,
-   set as the form's `action` in `index.html` and `en.html`), which forwards to
-   the inbox configured in the Formspree account. Send one test message after
-   going live to confirm delivery. See `js/main.js`.
+   the form's `action` in both pages), which forwards to the inbox set in the
+   Formspree account. Send one test message to confirm delivery.
 
 ## Notes
 
-- **Fonts** are loaded from Google Fonts (Fraunces + Frank Ruhl Libre for display,
-  Inter + Assistant for body). No other external dependencies.
-- **OG image** is an SVG (`assets/og-image.svg`). Some social platforms
-  (e.g. X/Twitter, iMessage) don't render SVG previews — for maximum
-  compatibility, export it to a 1200×630 `og-image.jpg` and update the two
-  `og:image` / `twitter:image` tags.
+- **Fonts**: Assistant (Hebrew + headings) and Inter, from Google Fonts.
+  No other external dependencies.
 - Fully responsive, RTL/LTR aware, keyboard-accessible, and respects
   `prefers-reduced-motion`.
 
@@ -69,7 +73,7 @@ Search & replace across `index.html`, `en.html`, `sitemap.xml`, `robots.txt`:
   inline error messages (icon + text, not colour alone), `aria-invalid`,
   and an `aria-live` status message on submit.
 - Decorative motion/graphics are hidden from assistive tech and paused under
-  `prefers-reduced-motion`; the animated stat counters expose a static value.
+  `prefers-reduced-motion`.
 - **Accessibility widget** on every page (person icon, bottom corner): text-size
   steps, high contrast, highlight links, text spacing, readable font, pause
   motion, large cursor, and reset. Choices persist in `localStorage` across
