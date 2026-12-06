@@ -23,7 +23,6 @@ Everything not listed here is the client's text verbatim.
 
 ## Placeholders — need real details from the client
 - Apple Podcasts link (cover shows an Apple icon; only Spotify is linked)
-- Spotify link opens a show titled "קייס סטאדי…", not "אביב מתעורר" — confirm which show to link
 
 ## Supplied outside the copy
 - Email: `avivagiv@gmail.com` · Phone/WhatsApp: `052-621-1913` (`+972526211913`)
